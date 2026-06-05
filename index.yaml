@@ -1,0 +1,30 @@
+apiVersion: v1
+entries:
+  kg-ui:
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2026-06-05T14:16:10.771324-07:00"
+    description: 'kg-ui — monitor and explorer SPA for a running kg daemon. Reverse-
+      proxies /api/* and /events to a daemon URL passed via --daemon; serves an embedded
+      SPA for everything else. Intended for the T6 split-deployment: DKS-pod UI talks
+      back through cloudbox/outpost to a kg daemon running on the user''s host where
+      the filesystem it scans actually lives. '
+    digest: 693d4d23700c322ec40179f862fa150140b265b6be374bc0934d16493dd2aee0
+    home: https://github.com/qiangli/kg
+    keywords:
+    - kg
+    - knowledge-graph
+    - dhnt
+    - personal-knowledge-graph
+    - ui
+    maintainers:
+    - email: liqiang@gmail.com
+      name: Qiang Li
+    name: kg-ui
+    sources:
+    - https://github.com/qiangli/kg
+    type: application
+    urls:
+    - https://qiangli.github.io/kg-charts/kg-ui-0.1.0.tgz
+    version: 0.1.0
+generated: "2026-06-05T14:16:10.770102-07:00"
