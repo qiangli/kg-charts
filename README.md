@@ -54,3 +54,20 @@ git push origin gh-pages
 ```
 
 GitHub Pages serves the branch root within ~1 min of push.
+
+## Gotcha: privacy-flip tears down Pages
+
+Toggling this repo's visibility (`gh api -X PATCH /repos/qiangli/
+kg-charts -F private=true` then back to `false`) tears down the
+Pages deployment as a side effect — `https://qiang.li/kg-charts/
+index.yaml` will return 404 even though the gh-pages branch still
+has the file. The fix is to re-enable Pages explicitly:
+
+```bash
+gh api -X POST /repos/qiangli/kg-charts/pages \
+  -f 'source[branch]=gh-pages' -f 'source[path]=/'
+```
+
+Build kicks off in seconds; index.yaml is fetchable again within
+~30s–1min. Don't flip visibility unless you're prepared to
+re-enable Pages immediately after.
